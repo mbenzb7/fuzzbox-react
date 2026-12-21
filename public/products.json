@@ -1,0 +1,7 @@
+[
+  { "id": 1, "name": "ฟิกเกอร์แมวส้ม", "price": 299, "category": "อนิเมะ", "description": "ฟิกเกอร์แมวส้มสูง 8 ซม. วัสดุ PVC" },
+  { "id": 2, "name": "กาชาปองไดโนเสาร์", "price": 150, "category": "เกม", "description": "สุ่ม 1 ใน 6 แบบ" },
+  { "id": 3, "name": "โมเดลกล้องฟิล์มจิ๋ว", "price": 450, "category": "ของเล่น", "description": "โมเดลกล้องฟิล์มย่อส่วน 1:6" },
+  { "id": 4, "name": "พวงกุญแจสไลม์", "price": 89, "category": "เกม", "description": "พวงกุญแจยางนิ่ม" },
+  { "id": 5, "name": "Star Wars Box Set", "price": 450, "category": "ภาพยนตร์", "description": "ชุดฟิกเกอร์ 4 ตัวในกล่องเดียว" }
+]

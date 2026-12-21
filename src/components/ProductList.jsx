@@ -1,0 +1,38 @@
+import ProductCard from "./ProductCard";
+import { useCart } from "../hooks/useCart";
+
+export default function ProductList({ products, searchText, selectedCategory }) {
+  const { addToCart } = useCart();
+  const text = searchText.toLowerCase();
+
+  const filteredProducts = products.filter((product) => {
+    const matchSearch =
+      product.name.toLowerCase().includes(text) ||
+      product.category.toLowerCase().includes(text);
+
+    const matchCategory =
+      selectedCategory === "ทั้งหมด" || product.category === selectedCategory;
+
+    return matchSearch && matchCategory;
+  });
+
+  if (filteredProducts.length === 0) {
+    return (
+      <main>
+        <p className="empty-message">ไม่พบสินค้าที่ค้นหา</p>
+      </main>
+    );
+  }
+
+  return (
+    <main className="product-grid">
+      {filteredProducts.map((product) => (
+        <ProductCard
+          key={product.id}
+          {...product}
+          onAddToCart={() => addToCart(product)}
+        />
+      ))}
+    </main>
+  );
+}
