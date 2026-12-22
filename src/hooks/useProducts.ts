@@ -1,12 +1,11 @@
 import { useState, useEffect } from "react";
+import type { Product } from "../types";
 
 export function useProducts() {
-  // ขั้นที่ 2: state 3 ตัว
-  const [products, setProducts] = useState([]);
+  const [products, setProducts] = useState<Product[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<string | null>(null);
 
-  // ขั้นที่ 3: โหลดสินค้าครั้งเดียวตอนเริ่ม
   useEffect(() => {
     async function loadProducts() {
       try {
@@ -16,10 +15,10 @@ export function useProducts() {
           throw new Error("โหลดข้อมูลไม่สำเร็จ");
         }
 
-        const data = await response.json();
+        const data: Product[] = await response.json();
         setProducts(data);
       } catch (err) {
-        setError(err.message);
+        setError(err instanceof Error ? err.message : "เกิดข้อผิดพลาดที่ไม่ทราบสาเหตุ");
       } finally {
         setIsLoading(false);
       }
@@ -28,6 +27,5 @@ export function useProducts() {
     loadProducts();
   }, []);
 
-  // ขั้นที่ 4: ส่งข้อมูลออกไปให้คนเรียกใช้
   return { products, isLoading, error };
 }

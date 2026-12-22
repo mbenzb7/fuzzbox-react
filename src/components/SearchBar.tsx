@@ -1,4 +1,9 @@
-export default function SearchBar({ searchText, onSearchChange }) {
+type SearchBarProps = {
+  searchText: string;
+  onSearchChange: (text: string) => void;
+};
+
+export default function SearchBar({ searchText, onSearchChange }: SearchBarProps) {
   return (
     <div className="search-bar">
       <input

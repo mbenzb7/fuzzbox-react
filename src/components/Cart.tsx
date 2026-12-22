@@ -1,4 +1,11 @@
-export default function Cart({ cart, onRemove }) {
+import type { CartItem } from "../types";
+
+type CartProps = {
+  cart: CartItem[];
+  onRemove: (cartId: string) => void;
+};
+
+export default function Cart({ cart, onRemove }: CartProps) {
   if (cart.length === 0) {
     return (
       <section className="cart">

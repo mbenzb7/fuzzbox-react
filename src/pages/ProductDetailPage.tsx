@@ -1,7 +1,18 @@
 import { useParams, Link } from "react-router";
 import { useCart } from "../hooks/useCart";
+import type { Product } from "../types";
 
-export default function ProductDetailPage({ products, isLoading, error }) {
+type ProductDetailPageProps = {
+  products: Product[];
+  isLoading: boolean;
+  error: string | null;
+};
+
+export default function ProductDetailPage({
+  products,
+  isLoading,
+  error,
+}: ProductDetailPageProps) {
   const { id } = useParams();
   const { addToCart } = useCart();
 

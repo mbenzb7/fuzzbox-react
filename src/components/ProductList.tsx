@@ -1,7 +1,18 @@
 import ProductCard from "./ProductCard";
 import { useCart } from "../hooks/useCart";
+import type { Product } from "../types";
 
-export default function ProductList({ products, searchText, selectedCategory }) {
+type ProductListProps = {
+  products: Product[];
+  searchText: string;
+  selectedCategory: string;
+};
+
+export default function ProductList({
+  products,
+  searchText,
+  selectedCategory,
+}: ProductListProps) {
   const { addToCart } = useCart();
   const text = searchText.toLowerCase();
 

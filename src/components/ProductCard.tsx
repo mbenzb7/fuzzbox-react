@@ -1,7 +1,19 @@
 import { useState } from "react";
 import { Link } from "react-router";
+import type { Product } from "../types";
 
-export default function ProductCard({ id, name, price, category, description, onAddToCart }) {
+type ProductCardProps = Product & {
+  onAddToCart: () => void;
+};
+
+export default function ProductCard({
+  id,
+  name,
+  price,
+  category,
+  description,
+  onAddToCart,
+}: ProductCardProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [likes, setLikes] = useState(0);
 

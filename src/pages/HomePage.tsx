@@ -1,6 +1,17 @@
 import SearchBar from "../components/SearchBar";
 import CategoryFilter from "../components/CategoryFilter";
 import ProductList from "../components/ProductList";
+import type { Product } from "../types";
+
+type HomePageProps = {
+  products: Product[];
+  isLoading: boolean;
+  error: string | null;
+  searchText: string;
+  onSearchChange: (text: string) => void;
+  selectedCategory: string;
+  onCategoryChange: (category: string) => void;
+};
 
 export default function HomePage({
   products,
@@ -10,7 +21,7 @@ export default function HomePage({
   onSearchChange,
   selectedCategory,
   onCategoryChange,
-}) {
+}: HomePageProps) {
   if (isLoading) {
     return <p className="empty-message">กำลังโหลดสินค้า...</p>;
   }
